@@ -419,6 +419,7 @@ footer p{margin-bottom:8px;max-width:90ch}
 (function(){
   var WA = "5511973960101";
   var EMAIL = "giuliano.machado@prismaglobal.com.br";
+  var W3F_KEY = "273ca369-05d4-4bdd-b86e-bc0fdc7d73ef"; // chave pública do Web3Forms (entrega em EMAIL)
   var padrao = "Olá, Giuliano! Vi a página da Prisma Global Finance sobre a conta de investimentos nos EUA e quero entender se o meu perfil se encaixa.";
   function waLink(t){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
   document.querySelectorAll(".js-wa").forEach(function(a){ a.href = waLink(padrao); });
@@ -437,11 +438,12 @@ footer p{margin-bottom:8px;max-width:90ch}
     if (d._honey) return; // robô
     delete d._honey;
     d.Origem = "www.prismaglobal.com.br/contaeua";
-    d._subject = "Novo lead (Prisma · conta EUA): " + d.Nome + " · " + d.Patrimonio;
-    d._template = "table";
-    d._replyto = d["E-mail"];
+    d.access_key = W3F_KEY;
+    d.subject = "Novo lead (Prisma · conta EUA): " + d.Nome + " · " + d.Patrimonio;
+    d.from_name = "Site Prisma Global Finance";
+    d.replyto = d["E-mail"];
     btn.disabled = true; btn.textContent = "Enviando…";
-    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: {"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(d)
     }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
       .then(function(res){
