@@ -420,7 +420,7 @@ footer p{margin-bottom:8px;max-width:90ch}
   var WA = "5511973960101";
   var EMAIL = "giuliano.machado@prismaglobal.com.br";
   var W3F_KEY = "273ca369-05d4-4bdd-b86e-bc0fdc7d73ef"; // chave pública do Web3Forms (entrega em EMAIL)
-  var padrao = "Olá, Giuliano! Vi a página da Prisma Global Finance sobre a conta de investimentos nos EUA e quero entender se o meu perfil se encaixa.";
+  var padrao = "Olá, Prisma Global! Vi a página da Prisma Global Finance sobre a conta de investimentos nos EUA e quero entender se o meu perfil se encaixa.";
   function waLink(t){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
   document.querySelectorAll(".js-wa").forEach(function(a){ a.href = waLink(padrao); });
   document.getElementById("ano").textContent = new Date().getFullYear();
@@ -448,7 +448,7 @@ footer p{margin-bottom:8px;max-width:90ch}
     }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
       .then(function(res){
         if (!res.ok || String(res.j.success) !== "true") throw new Error(res.j.message || "falha");
-        var t = "Olá, Giuliano! Acabei de preencher o formulário da Prisma Global Finance (conta nos EUA).\nNome: " + d.Nome + "\nCidade: " + d.Cidade +
+        var t = "Olá, Prisma Global! Acabei de preencher o formulário da Prisma Global Finance (conta nos EUA).\nNome: " + d.Nome + "\nCidade: " + d.Cidade +
                 "\nPerfil: " + d.Perfil + "\nPatrimônio: " + d.Patrimonio + "\nInteresse: " + d.Interesse + "\nMelhor horário: " + d.Horario;
         form.querySelectorAll("input,select,button").forEach(function(el){ el.disabled = true; });
         msg.className = "msg ok";
